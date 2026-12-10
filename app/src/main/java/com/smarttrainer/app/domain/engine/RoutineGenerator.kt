@@ -115,6 +115,7 @@ class RoutineGenerator(private val catalog: List<Exercise> = ExerciseCatalog.all
         // Respect time budget: drop accessories/isolation from the end, keep at least 3 working exercises.
         while (estimateMinutes(all) > p.minutesPerSession && all.count { it.block in WORK_BLOCKS } > 3) {
             val idx = all.indexOfLast { it.block == BlockType.ACCESSORY || it.block == BlockType.ISOLATION }
+                .takeIf { it >= 0 } ?: all.indexOfLast { it.block == BlockType.SECONDARY }
             if (idx < 0) break
             all.removeAt(idx)
         }
