@@ -1,0 +1,2 @@
+# Política de privacidad
+Smart Trainer funciona sin conexión y sin cuentas. Perfil, entrenamientos, medidas y fotos se guardan solo en el almacenamiento privado de la app. Sin publicidad, analíticas ni rastreadores; no se transmiten datos personales. La copia de seguridad automática de Android está desactivada. Solo salen del dispositivo los archivos que el usuario exporta. Permisos: notificaciones, vibración y biometría opcional. Todo se puede borrar desde *Perfil › Tus datos*.

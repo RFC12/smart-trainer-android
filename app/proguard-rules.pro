@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.smarttrainer.app.**$$serializer { *; }
+-keepclassmembers class com.smarttrainer.app.** { *** Companion; }
+-keepclasseswithmembers class com.smarttrainer.app.** { kotlinx.serialization.KSerializer serializer(...); }
