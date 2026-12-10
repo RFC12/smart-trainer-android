@@ -52,7 +52,10 @@ object Notifications {
             .setContentIntent(pi).setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
-        runCatching { NotificationManagerCompat.from(context).notify(id, n) }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        try { NotificationManagerCompat.from(context).notify(id, n) } catch (_: SecurityException) { }
     }
 
     /** Schedules a "rest finished" notification for when the app is in background or the screen is off. */
