@@ -168,7 +168,7 @@ fun WorkoutScreen(nav: NavController, vm: WorkoutViewModel = hiltViewModel()) {
                 SectionCard(highlight = true) {
                     Text(pe.block.label().uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     Text(ex.name.t(), style = MaterialTheme.typography.headlineSmall)
-                    Text(ex.equipment.joinToString(" + ") { it.label() } + " · " + ex.primary.label(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(ex.equipment.map { it.label() }.joinToString(" + ") + " · " + ex.primary.label(), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (pe.durationSeconds == 0) {
                         Spacer(Modifier.height(8.dp))
                         Text(stringResource(R.string.set_x_of_y, done + 1, target), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
@@ -264,7 +264,7 @@ fun WorkoutScreen(nav: NavController, vm: WorkoutViewModel = hiltViewModel()) {
                         TextButton({ vm.replaceExercise(a.id); showAlternatives = null }, Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth()) {
                                 Text(a.name.t(), style = MaterialTheme.typography.titleSmall)
-                                Text(a.equipment.joinToString(" + ") { it.label() }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(a.equipment.map { it.label() }.joinToString(" + "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }

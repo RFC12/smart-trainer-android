@@ -132,7 +132,7 @@ fun ExercisesScreen(nav: NavController, vm: ExercisesViewModel = hiltViewModel()
 fun ExerciseRow(ex: Exercise, onClick: () -> Unit) {
     SectionCard(onClick = onClick) {
         Text(ex.name.t(), style = MaterialTheme.typography.titleMedium)
-        Text(listOf(ex.primary.label(), ex.equipment.joinToString(" + ") { it.label() }, mechanicLabel(ex.mechanic)).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(listOf(ex.primary.label(), ex.equipment.map { it.label() }.joinToString(" + "), mechanicLabel(ex.mechanic)).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -168,8 +168,8 @@ fun ExerciseDetailScreen(id: String, nav: NavController, vm: ExercisesViewModel 
         item {
             SectionCard {
                 Info(stringResource(R.string.primary_muscle), ex.primary.label())
-                if (ex.secondary.isNotEmpty()) Info(stringResource(R.string.secondary_muscles), ex.secondary.joinToString { it.label() })
-                Info(stringResource(R.string.equipment), ex.equipment.joinToString(" + ") { it.label() })
+                if (ex.secondary.isNotEmpty()) Info(stringResource(R.string.secondary_muscles), ex.secondary.map { it.label() }.joinToString())
+                Info(stringResource(R.string.equipment), ex.equipment.map { it.label() }.joinToString(" + "))
                 Info(stringResource(R.string.type), mechanicLabel(ex.mechanic) + " · " + stringResource(if (ex.unilateral) R.string.unilateral else R.string.bilateral))
                 Info(stringResource(R.string.difficulty), difficultyLabel(ex.difficulty))
             }
