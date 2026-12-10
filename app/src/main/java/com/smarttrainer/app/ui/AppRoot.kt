@@ -82,7 +82,7 @@ fun AppRoot(settings: Settings) {
                             }
                         },
                         icon = { Icon(tab.icon, null) },
-                        label = { Text(stringResource(tab.label)) },
+                        label = { Text(stringResource(tab.label), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall) },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                             indicatorColor = MaterialTheme.colorScheme.primary,

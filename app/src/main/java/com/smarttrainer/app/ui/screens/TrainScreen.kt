@@ -83,9 +83,9 @@ fun TrainScreen(nav: NavController, vm: TrainViewModel = hiltViewModel()) {
                 Spacer(Modifier.height(10.dp))
                 Text(stringResource(R.string.weekly_sets_per_muscle), style = MaterialTheme.typography.titleSmall)
                 Text(weeklyVolume(p).entries.sortedByDescending { it.value }.map { "${it.key.label()} ${"%.0f".format(it.value)}" }.joinToString("  ·  "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedButton({ confirmRegen = true }) { Text(stringResource(R.string.regenerate)) }
-                    OutlinedButton({ nav.navigate(Routes.ARMS) }) { Text(stringResource(R.string.arm_program)) }
+                Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton({ confirmRegen = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.regenerate)) }
+                    OutlinedButton({ nav.navigate(Routes.ARMS) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.arm_program)) }
                 }
             }
         }

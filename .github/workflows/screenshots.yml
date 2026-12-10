@@ -30,6 +30,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          profile: pixel_6
           script: bash scripts/screenshots.sh
       - uses: actions/upload-artifact@v4
         with:
