@@ -6,6 +6,13 @@ Idiomas: **Español · English · Português · Français · 日本語** (interf
 > Proyecto independiente. No está afiliado a Smart Fit ni a ninguna cadena de gimnasios.
 > No sustituye a profesionales sanitarios ni a entrenadores cualificados.
 
+## Capturas reales (emulador Pixel 6)
+| Inicio | Entrenar | Ejercicios | Perfil | 日本語 | English |
+|---|---|---|---|---|---|
+| ![](docs/screenshots/03_home_es.png) | ![](docs/screenshots/05_train_es.png) | ![](docs/screenshots/06_exercises_es.png) | ![](docs/screenshots/08_profile_es.png) | ![](docs/screenshots/09_home_ja.png) | ![](docs/screenshots/10_train_en.png) |
+
+Las capturas se generan con el flujo `Screenshots` de GitHub Actions instalando el APK real en un emulador.
+
 ## Funciones
 - **Onboarding visual** de 10 pasos sin teclado (tarjetas, steppers, silueta anatómica, calendario) con flujo de seguridad para menores y condiciones médicas.
 - **Motor determinista** basado en reglas: splits Full Body, Torso/Pierna, PPL, PPL+UL, PPL×2, casa y especialización de brazos (2–6 días). Cada ejercicio explica *por qué* fue elegido.
