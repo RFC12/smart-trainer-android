@@ -1,23 +1,29 @@
 package com.smarttrainer.app.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -25,69 +31,75 @@ import androidx.compose.ui.unit.dp
 import com.smarttrainer.app.R
 import com.smarttrainer.app.domain.model.Muscle
 
-/** Normalized (0..1) regions on a front or back silhouette. Original, schematic illustration. */
-private data class Region(val muscle: Muscle, val r: Rect)
+/** Muscle area as a normalized ellipse (center x/y, radius x/y) over the illustration. */
+private data class Region(val muscle: Muscle, val cx: Float, val cy: Float, val rx: Float, val ry: Float) {
+    fun contains(x: Float, y: Float): Boolean {
+        val dx = (x - cx) / rx; val dy = (y - cy) / ry
+        return dx * dx + dy * dy <= 1.15f
+    }
+}
 
-private fun rr(m: Muscle, l: Float, t: Float, w: Float, h: Float) = Region(m, Rect(l, t, l + w, t + h))
-private fun mirror(m: Muscle, l: Float, t: Float, w: Float, h: Float) = listOf(rr(m, l, t, w, h), rr(m, 1f - l - w, t, w, h))
+private fun pair(m: Muscle, cx: Float, cy: Float, rx: Float, ry: Float) =
+    listOf(Region(m, cx, cy, rx, ry), Region(m, 1f - cx, cy, rx, ry))
 
+/** Calibrated to res/drawable-nodpi/anatomy_front.jpg (452×678). */
 private val FRONT: List<Region> = buildList {
-    addAll(mirror(Muscle.SHOULDERS, 0.20f, 0.19f, 0.13f, 0.07f))
-    addAll(mirror(Muscle.CHEST, 0.33f, 0.20f, 0.16f, 0.09f))
-    addAll(mirror(Muscle.BICEPS, 0.15f, 0.27f, 0.09f, 0.11f))
-    addAll(mirror(Muscle.FOREARMS, 0.10f, 0.39f, 0.09f, 0.12f))
-    add(rr(Muscle.ABS, 0.40f, 0.30f, 0.20f, 0.17f))
-    addAll(mirror(Muscle.OBLIQUES, 0.32f, 0.31f, 0.07f, 0.14f))
-    addAll(mirror(Muscle.QUADS, 0.31f, 0.52f, 0.16f, 0.19f))
-    addAll(mirror(Muscle.CALVES, 0.33f, 0.75f, 0.11f, 0.15f))
-    add(rr(Muscle.TRAPS, 0.40f, 0.15f, 0.20f, 0.04f))
+    addAll(pair(Muscle.TRAPS, 0.40f, 0.175f, 0.045f, 0.022f))
+    addAll(pair(Muscle.SHOULDERS, 0.30f, 0.225f, 0.05f, 0.045f))
+    addAll(pair(Muscle.CHEST, 0.40f, 0.25f, 0.085f, 0.045f))
+    addAll(pair(Muscle.BICEPS, 0.28f, 0.32f, 0.035f, 0.055f))
+    addAll(pair(Muscle.FOREARMS, 0.235f, 0.43f, 0.035f, 0.07f))
+    add(Region(Muscle.ABS, 0.50f, 0.36f, 0.06f, 0.085f))
+    addAll(pair(Muscle.OBLIQUES, 0.40f, 0.37f, 0.025f, 0.06f))
+    addAll(pair(Muscle.QUADS, 0.395f, 0.55f, 0.055f, 0.10f))
+    addAll(pair(Muscle.CALVES, 0.39f, 0.78f, 0.03f, 0.07f))
 }
 
+/** Calibrated to res/drawable-nodpi/anatomy_back.png (scripts/render_anatomy_back.py). */
 private val BACK: List<Region> = buildList {
-    add(rr(Muscle.TRAPS, 0.36f, 0.15f, 0.28f, 0.09f))
-    addAll(mirror(Muscle.SHOULDERS, 0.20f, 0.19f, 0.13f, 0.07f))
-    addAll(mirror(Muscle.BACK, 0.33f, 0.25f, 0.16f, 0.19f))
-    addAll(mirror(Muscle.TRICEPS, 0.15f, 0.27f, 0.09f, 0.11f))
-    addAll(mirror(Muscle.FOREARMS, 0.10f, 0.39f, 0.09f, 0.12f))
-    addAll(mirror(Muscle.GLUTES, 0.32f, 0.45f, 0.17f, 0.09f))
-    addAll(mirror(Muscle.HAMSTRINGS, 0.31f, 0.55f, 0.16f, 0.17f))
-    addAll(mirror(Muscle.CALVES, 0.33f, 0.74f, 0.11f, 0.15f))
+    add(Region(Muscle.TRAPS, 0.50f, 0.21f, 0.10f, 0.06f))
+    addAll(pair(Muscle.SHOULDERS, 0.30f, 0.225f, 0.055f, 0.045f))
+    addAll(pair(Muscle.BACK, 0.40f, 0.32f, 0.075f, 0.09f))
+    addAll(pair(Muscle.TRICEPS, 0.28f, 0.31f, 0.035f, 0.06f))
+    addAll(pair(Muscle.FOREARMS, 0.23f, 0.43f, 0.032f, 0.075f))
+    addAll(pair(Muscle.GLUTES, 0.43f, 0.50f, 0.065f, 0.055f))
+    addAll(pair(Muscle.HAMSTRINGS, 0.40f, 0.62f, 0.05f, 0.095f))
+    addAll(pair(Muscle.CALVES, 0.40f, 0.79f, 0.042f, 0.07f))
 }
 
+/**
+ * Front and back anatomy illustrations with tappable muscles.
+ * [colorFor] returns the highlight for a muscle, or null to leave it unmarked.
+ */
 @Composable
 fun AnatomyMap(
-    colorFor: (Muscle) -> Color,
+    colorFor: (Muscle) -> Color?,
     onSelect: (Muscle) -> Unit,
     modifier: Modifier = Modifier,
     selected: Set<Muscle> = emptySet(),
 ) {
-    val outline = MaterialTheme.colorScheme.surfaceContainerHighest
     val sel = MaterialTheme.colorScheme.primary
     val desc = stringResource(R.string.cd_anatomy)
-    Row(modifier.fillMaxWidth().semantics { contentDescription = desc }, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        listOf(R.string.front to FRONT, R.string.back to BACK).forEach { (label, regions) ->
+    Row(modifier.fillMaxWidth().semantics { contentDescription = desc }, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        listOf(Triple(R.string.front, R.drawable.anatomy_front, FRONT), Triple(R.string.back, R.drawable.anatomy_back, BACK)).forEach { (label, img, regions) ->
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Canvas(
-                    Modifier.fillMaxWidth().aspectRatio(0.5f).pointerInput(regions) {
-                        detectTapGestures { p ->
-                            val x = p.x / size.width; val y = p.y / size.height
-                            regions.firstOrNull { it.r.contains(Offset(x, y)) }?.let { onSelect(it.muscle) }
+                Box(Modifier.fillMaxWidth().aspectRatio(452f / 678f).clip(RoundedCornerShape(16.dp))) {
+                    Image(painterResource(img), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                    Canvas(
+                        Modifier.fillMaxSize().pointerInput(regions) {
+                            detectTapGestures { p ->
+                                val x = p.x / size.width; val y = p.y / size.height
+                                regions.firstOrNull { it.contains(x, y) }?.let { onSelect(it.muscle) }
+                            }
                         }
-                    }
-                ) {
-                    val w = size.width; val h = size.height
-                    fun box(l: Float, t: Float, ww: Float, hh: Float, c: Color, rad: Float = 40f) =
-                        drawRoundRect(c, Offset(l * w, t * h), Size(ww * w, hh * h), CornerRadius(rad, rad))
-                    // Schematic body outline
-                    drawCircle(outline, 0.075f * w, Offset(0.5f * w, 0.08f * h))
-                    box(0.45f, 0.13f, 0.10f, 0.04f, outline, 10f)
-                    box(0.20f, 0.17f, 0.60f, 0.33f, outline, 60f)
-                    box(0.09f, 0.20f, 0.14f, 0.32f, outline); box(0.77f, 0.20f, 0.14f, 0.32f, outline)
-                    box(0.29f, 0.48f, 0.20f, 0.44f, outline); box(0.51f, 0.48f, 0.20f, 0.44f, outline)
-                    regions.forEach { reg ->
-                        val c = colorFor(reg.muscle)
-                        drawRoundRect(c, Offset(reg.r.left * w, reg.r.top * h), Size(reg.r.width * w, reg.r.height * h), CornerRadius(24f, 24f))
-                        if (reg.muscle in selected) drawRoundRect(sel, Offset(reg.r.left * w, reg.r.top * h), Size(reg.r.width * w, reg.r.height * h), CornerRadius(24f, 24f), style = androidx.compose.ui.graphics.drawscope.Stroke(3.dp.toPx()))
+                    ) {
+                        val w = size.width; val h = size.height
+                        regions.forEach { r ->
+                            val tl = Offset((r.cx - r.rx) * w, (r.cy - r.ry) * h)
+                            val sz = Size(2 * r.rx * w, 2 * r.ry * h)
+                            colorFor(r.muscle)?.let { c -> drawOval(c.copy(alpha = 0.62f), tl, sz) }
+                            if (r.muscle in selected) drawOval(sel, tl, sz, style = Stroke(2.5.dp.toPx()))
+                        }
                     }
                 }
                 Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -64,6 +64,9 @@ private val tabs = listOf(
 
 @Composable
 fun AppRoot(settings: Settings) {
+    val updVm: com.smarttrainer.app.ui.ProfileViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    androidx.compose.runtime.LaunchedEffect(Unit) { updVm.checkForUpdates(manual = false) }
+    UpdateDialog(updVm)
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route

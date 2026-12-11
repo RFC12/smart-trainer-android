@@ -152,7 +152,7 @@ fun OnboardingScreen(editing: Boolean, onDone: () -> Unit, vm: OnboardingViewMod
                     6 -> {
                         Title(R.string.onb_priority_title, R.string.onb_priority_body)
                         AnatomyMap(
-                            colorFor = { m -> if (m in p.priorityMuscles) Brand.Yellow else Color(0xFF3A3A3A) },
+                            colorFor = { m -> if (m in p.priorityMuscles) Brand.Yellow else null },
                             onSelect = { m -> vm.update { it.copy(priorityMuscles = if (m in it.priorityMuscles) it.priorityMuscles - m else it.priorityMuscles + m) } },
                             selected = p.priorityMuscles,
                         )

@@ -231,14 +231,14 @@
     <string name="common_errors">Errores comunes</string>
     <string name="safety">Seguridad</string>
     <string name="video">Video demostrativo</string>
-    <string name="content_license">Textos e ilustraciones originales de Smart Trainer, licencia MIT.</string>
+    <string name="content_license">Textos originales de Smart Trainer (MIT). Ilustración frontal aportada por el autor del proyecto.</string>
     <string name="your_history">Tu historial</string>
     <string name="est_1rm">1RM estimado: %1$s kg</string>
     <string name="best_set">%1$s kg × %2$d</string>
     <string name="sets_logged">%1$d series registradas</string>
     <string name="alternatives">Alternativas</string>
     <string name="no_alternatives">No hay alternativas con tu equipamiento.</string>
-    <string name="illustration_caption">Ilustración esquemática: amarillo = principal, naranja = secundarios.</string>
+    <string name="illustration_caption">Amarillo = músculo principal, naranja = secundarios.</string>
     <string name="no_active_title">No hay entrenamiento activo</string>
     <string name="no_active_body">Inicia uno desde Entrenar o Inicio.</string>
     <string name="total_time_x">Tiempo total %1$s</string>
@@ -453,4 +453,17 @@
     <string name="references">Referencias</string>
     <string name="references_body">ACSM. Progression models in resistance training for healthy adults. Med Sci Sports Exerc. 2009;41(3):687-708.\nSchoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass. J Sports Sci. 2017;35(11):1073-1082.\nSchoenfeld BJ, Ogborn D, Krieger JW. Effects of resistance training frequency on measures of muscle hypertrophy. Sports Med. 2016;46(11):1689-1697.\nWHO guidelines on physical activity and sedentary behaviour. 2020.\nJäger R, et al. ISSN position stand: protein and exercise. J Int Soc Sports Nutr. 2017;14:20.\nMifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure. Am J Clin Nutr. 1990;51(2):241-247.\nHelms ER, et al. Application of the repetitions in reserve-based RPE scale. Strength Cond J. 2016;38(4):42-49.</string>
     <string name="not_affiliated">Smart Trainer es un proyecto independiente y no está afiliado, patrocinado ni respaldado por Smart Fit ni por ninguna cadena de gimnasios.</string>
+    <string name="watch_videos">Ver videos en YouTube</string>
+    <string name="yt_query_suffix">técnica correcta</string>
+    <string name="videos_note">Abre YouTube con videos de distintos canales; la app no controla su contenido. Requiere internet. La guía y la figura funcionan sin conexión.</string>
+    <string name="update_title">Nueva versión disponible</string>
+    <string name="update_body">Versión %1$s (tienes la %2$s).</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_skip">Omitir esta versión</string>
+    <string name="check_updates">Buscar actualizaciones al abrir</string>
+    <string name="check_updates_sub">Solo consulta la versión publicada en GitHub; no envía datos personales.</string>
+    <string name="check_now">Buscar ahora</string>
+    <string name="up_to_date">Tienes la última versión.</string>
+    <string name="update_error">No se pudo comprobar (sin conexión).</string>
 </resources>

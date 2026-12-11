@@ -285,6 +285,8 @@ fun WorkoutScreen(nav: NavController, vm: WorkoutViewModel = hiltViewModel()) {
                     tech.steps.forEachIndexed { k, s -> Text("${k + 1}. ${s.t()}") }
                     Spacer(Modifier.height(6.dp)); Text(TechniqueGuide.breathing(ex.mechanic).t(), color = MaterialTheme.colorScheme.primary)
                     tech.errors.forEach { Text("• ${it.t()}", color = Brand.Red) }
+                    ExerciseIllustration(ex)
+                    YouTubeButton(ex)
                 }
             },
             confirmButton = { TextButton({ showTechnique = false }) { Text(stringResource(R.string.close)) } },

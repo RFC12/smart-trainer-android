@@ -50,6 +50,8 @@ data class Settings(
     val biometricLock: Boolean = false,
     val reminders: Boolean = false,
     val reminderHour: Int = 18,
+    val checkUpdates: Boolean = true,
+    val skippedVersion: String = "",
 )
 
 @Serializable
@@ -100,6 +102,8 @@ class AppRepository @Inject constructor(
         val biometric = booleanPreferencesKey("biometric")
         val reminders = booleanPreferencesKey("reminders")
         val reminderHour = intPreferencesKey("reminder_hour")
+        val checkUpdates = booleanPreferencesKey("check_updates")
+        val skipped = stringPreferencesKey("skipped_version")
         val profile = stringPreferencesKey("profile_json")
         val plan = stringPreferencesKey("plan_json")
         val nextDay = intPreferencesKey("next_day")
@@ -123,6 +127,8 @@ class AppRepository @Inject constructor(
             biometricLock = p[K.biometric] ?: false,
             reminders = p[K.reminders] ?: false,
             reminderHour = p[K.reminderHour] ?: 18,
+            checkUpdates = p[K.checkUpdates] ?: true,
+            skippedVersion = p[K.skipped] ?: "",
         )
     }
 
@@ -134,6 +140,7 @@ class AppRepository @Inject constructor(
             p[K.voiceCues] = s.voiceCues; p[K.sound] = s.sound; p[K.vibration] = s.vibration
             p[K.keepOn] = s.keepScreenOn; p[K.biometric] = s.biometricLock; p[K.reminders] = s.reminders
             p[K.reminderHour] = s.reminderHour
+            p[K.checkUpdates] = s.checkUpdates; p[K.skipped] = s.skippedVersion
         }
     }
 

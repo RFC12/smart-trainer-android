@@ -468,6 +468,20 @@ class ProfileViewModel @Inject constructor(
     val settings = repo.settings.state(this, Settings())
     val profile = repo.profile.state(this, null)
     val message = MutableStateFlow<String?>(null)
+    val update = MutableStateFlow<com.smarttrainer.app.platform.UpdateResult?>(null)
+    private var autoChecked = false
+
+    /** Runs once per process on launch when enabled; manual checks always report a result. */
+    fun checkForUpdates(manual: Boolean) = viewModelScope.launch {
+        val s = repo.settings.first()
+        if (!manual && (!s.checkUpdates || autoChecked)) return@launch
+        autoChecked = true
+        val r = com.smarttrainer.app.platform.UpdateChecker.check(com.smarttrainer.app.BuildConfig.VERSION_NAME)
+        if (!manual && (r !is com.smarttrainer.app.platform.UpdateResult.Available || r.info.version == s.skippedVersion)) return@launch
+        update.value = r
+    }
+
+    fun skipVersion(v: String) = viewModelScope.launch { repo.updateSettings { it.copy(skippedVersion = v) }; update.value = null }
 
     fun updateSettings(f: (Settings) -> Settings) = viewModelScope.launch {
         val before = settings.value

@@ -179,6 +179,13 @@ fun SettingsScreen(nav: NavController, vm: ProfileViewModel = hiltViewModel()) {
                 ToggleRow(stringResource(R.string.biometric_lock), s.biometricLock, stringResource(R.string.biometric_lock_sub)) { v -> vm.updateSettings { it.copy(biometricLock = v) } }
             }
         }
+        item {
+            SectionCard {
+                ToggleRow(stringResource(R.string.check_updates), s.checkUpdates, stringResource(R.string.check_updates_sub)) { v -> vm.updateSettings { it.copy(checkUpdates = v) } }
+                TextButton({ vm.checkForUpdates(manual = true) }) { Text(stringResource(R.string.check_now)) }
+                Text("v" + com.smarttrainer.app.BuildConfig.VERSION_NAME, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 

@@ -277,3 +277,21 @@ class SafetyAndNutritionTest {
         assertEquals(RecoveryStatus.NO_DATA, RecoveryEstimator.status(RecoveryEstimator.MuscleLoad(0, 8.0), 400 * h))
     }
 }
+
+class UpdateCheckerTest {
+    @Test fun versionComparison() {
+        assertTrue(com.smarttrainer.app.platform.UpdateChecker.isNewer("v0.2.0", "0.1.0"))
+        assertTrue(com.smarttrainer.app.platform.UpdateChecker.isNewer("v1.0.10", "1.0.9"))
+        assertFalse(com.smarttrainer.app.platform.UpdateChecker.isNewer("v0.1.0", "0.1.0"))
+        assertFalse(com.smarttrainer.app.platform.UpdateChecker.isNewer("v0.1.0", "0.2.0"))
+    }
+
+    @Test fun parsesReleaseAndPicksApk() {
+        val body = """{"tag_name":"v0.3.0","body":"notes","html_url":"https://x/rel","assets":[{"name":"SmartTrainer-v0.3.0.apk","browser_download_url":"https://x/a.apk"}]}"""
+        val r = com.smarttrainer.app.platform.UpdateChecker.parse(body, "0.2.0")
+        assertTrue(r is com.smarttrainer.app.platform.UpdateResult.Available)
+        assertEquals("https://x/a.apk", (r as com.smarttrainer.app.platform.UpdateResult.Available).info.downloadUrl)
+        assertEquals(com.smarttrainer.app.platform.UpdateResult.UpToDate, com.smarttrainer.app.platform.UpdateChecker.parse(body, "0.3.0"))
+        assertEquals(com.smarttrainer.app.platform.UpdateResult.Failed, com.smarttrainer.app.platform.UpdateChecker.parse("nope", "0.1.0"))
+    }
+}

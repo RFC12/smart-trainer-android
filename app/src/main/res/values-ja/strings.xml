@@ -231,14 +231,14 @@
     <string name="common_errors">よくある間違い</string>
     <string name="safety">安全</string>
     <string name="video">解説動画</string>
-    <string name="content_license">テキストと図解はSmart Trainerのオリジナル（MITライセンス）。</string>
+    <string name="content_license">テキストはSmart Trainerのオリジナル（MIT）。前面イラストはプロジェクト作者提供。</string>
     <string name="your_history">あなたの記録</string>
     <string name="est_1rm">推定1RM：%1$s kg</string>
     <string name="best_set">%1$s kg × %2$d回</string>
     <string name="sets_logged">記録済み%1$dセット</string>
     <string name="alternatives">代替種目</string>
     <string name="no_alternatives">使用可能な器具での代替種目はありません。</string>
-    <string name="illustration_caption">模式図：黄色＝主働筋、オレンジ＝協働筋。</string>
+    <string name="illustration_caption">黄色＝主働筋、オレンジ＝協働筋。</string>
     <string name="no_active_title">進行中のトレーニングはありません</string>
     <string name="no_active_body">トレーニングまたはホームから開始してください。</string>
     <string name="total_time_x">経過時間 %1$s</string>
@@ -453,4 +453,17 @@
     <string name="references">参考文献</string>
     <string name="references_body">ACSM. Progression models in resistance training for healthy adults. Med Sci Sports Exerc. 2009;41(3):687-708.\nSchoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass. J Sports Sci. 2017;35(11):1073-1082.\nSchoenfeld BJ, Ogborn D, Krieger JW. Effects of resistance training frequency on measures of muscle hypertrophy. Sports Med. 2016;46(11):1689-1697.\nWHO guidelines on physical activity and sedentary behaviour. 2020.\nJäger R, et al. ISSN position stand: protein and exercise. J Int Soc Sports Nutr. 2017;14:20.\nMifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure. Am J Clin Nutr. 1990;51(2):241-247.\nHelms ER, et al. Application of the repetitions in reserve-based RPE scale. Strength Cond J. 2016;38(4):42-49.</string>
     <string name="not_affiliated">Smart Trainerは独立したプロジェクトであり、Smart Fitやいかなるジムチェーンとも提携・後援・承認関係はありません。</string>
+    <string name="watch_videos">YouTubeで動画を見る</string>
+    <string name="yt_query_suffix">正しいフォーム</string>
+    <string name="videos_note">さまざまなチャンネルの動画をYouTubeで開きます。内容はアプリの管理外で、インターネットが必要です。ガイドと図はオフラインで使えます。</string>
+    <string name="update_title">新しいバージョンがあります</string>
+    <string name="update_body">バージョン%1$s（現在は%2$s）。</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_later">後で</string>
+    <string name="update_skip">このバージョンをスキップ</string>
+    <string name="check_updates">起動時に更新を確認</string>
+    <string name="check_updates_sub">GitHubで公開中のバージョンを確認するだけで、個人データは送信しません。</string>
+    <string name="check_now">今すぐ確認</string>
+    <string name="up_to_date">最新バージョンです。</string>
+    <string name="update_error">確認できませんでした（オフライン）。</string>
 </resources>

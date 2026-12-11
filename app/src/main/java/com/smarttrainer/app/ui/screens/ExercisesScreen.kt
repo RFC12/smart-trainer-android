@@ -99,7 +99,7 @@ fun ExercisesScreen(nav: NavController, vm: ExercisesViewModel = hiltViewModel()
         }
         if (showMap) item {
             SectionCard {
-                AnatomyMap(colorFor = { recoveryColor(rec[it] ?: RecoveryStatus.NO_DATA) }, onSelect = { vm.muscle.value = if (muscle == it) null else it }, selected = setOfNotNull(muscle))
+                AnatomyMap(colorFor = { (rec[it] ?: RecoveryStatus.NO_DATA).let { s -> if (s == RecoveryStatus.NO_DATA) null else recoveryColor(s) } }, onSelect = { vm.muscle.value = if (muscle == it) null else it }, selected = setOfNotNull(muscle))
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     RecoveryStatus.entries.forEach { s ->
@@ -195,7 +195,7 @@ fun ExerciseDetailScreen(id: String, nav: NavController, vm: ExercisesViewModel 
         item {
             SectionCard {
                 Text(stringResource(R.string.video), style = MaterialTheme.typography.titleMedium)
-                Text(TechniqueGuide.noVideo.t(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                YouTubeButton(ex)
                 Text(stringResource(R.string.content_license), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -228,7 +228,7 @@ private fun Info(k: String, v: String) {
 @Composable
 fun ExerciseIllustration(ex: Exercise) {
     SectionCard {
-        AnatomyMap(colorFor = { m -> when (m) { ex.primary -> Brand.Yellow; in ex.secondary -> Brand.Orange.copy(alpha = .55f); else -> Color(0xFF353535) } }, onSelect = {})
+        AnatomyMap(colorFor = { m -> when (m) { ex.primary -> Brand.Yellow; in ex.secondary -> Brand.Orange; else -> null } }, onSelect = {}, selected = setOf(ex.primary))
         Text(stringResource(R.string.illustration_caption), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
