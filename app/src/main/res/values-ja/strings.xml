@@ -466,4 +466,12 @@
     <string name="check_now">今すぐ確認</string>
     <string name="up_to_date">最新バージョンです。</string>
     <string name="update_error">確認できませんでした（オフライン）。</string>
+    <string name="update_install">インストールして再起動</string>
+    <string name="update_downloading">ダウンロード中…%1$d%%</string>
+    <string name="update_installing">インストール中…アプリは自動で再起動します。</string>
+    <string name="update_permission">初回のみ：このアプリに更新のインストールを許可してから戻ってください。</string>
+    <string name="update_allow">許可する</string>
+    <string name="update_failed">更新に失敗しました（%1$s）。</string>
+    <string name="updated_title">アプリを更新しました</string>
+    <string name="updated_body">バージョン%1$sになりました。タップして開きます。</string>
 </resources>

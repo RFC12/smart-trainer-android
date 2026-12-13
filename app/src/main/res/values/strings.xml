@@ -467,4 +467,12 @@
     <string name="check_now">Check now</string>
     <string name="up_to_date">You\'re up to date.</string>
     <string name="update_error">Couldn\'t check (offline).</string>
+    <string name="update_install">Install and restart</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_installing">Installing… the app will restart by itself.</string>
+    <string name="update_permission">First time only: allow this app to install updates, then come back.</string>
+    <string name="update_allow">Allow</string>
+    <string name="update_failed">Update failed (%1$s).</string>
+    <string name="updated_title">App updated</string>
+    <string name="updated_body">You now have version %1$s. Tap to open.</string>
 </resources>

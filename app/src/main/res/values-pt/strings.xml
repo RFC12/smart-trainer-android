@@ -466,4 +466,12 @@
     <string name="check_now">Verificar agora</string>
     <string name="up_to_date">Você está na versão mais recente.</string>
     <string name="update_error">Não foi possível verificar (sem conexão).</string>
+    <string name="update_install">Instalar e reiniciar</string>
+    <string name="update_downloading">Baixando… %1$d%%</string>
+    <string name="update_installing">Instalando… o app vai reiniciar sozinho.</string>
+    <string name="update_permission">Só na primeira vez: permita que este app instale atualizações e volte aqui.</string>
+    <string name="update_allow">Permitir</string>
+    <string name="update_failed">Falha na atualização (%1$s).</string>
+    <string name="updated_title">App atualizado</string>
+    <string name="updated_body">Agora você tem a versão %1$s. Toque para abrir.</string>
 </resources>

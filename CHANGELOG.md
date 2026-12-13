@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.0 — 2026-12-13
+- **Actualización dentro de la app**: «Instalar y reiniciar» descarga la nueva versión, verifica paquete, versión y firma, y la instala con el instalador de Android. Solo la primera vez Android pide permiso y confirmación; después (Android 12+) se actualiza sin pasos extra.
+
 ## v0.2.0 — 2026-12-10
 - APK **release firmado** con nombre `SmartTrainer-v0.2.0.apk` (antes: debug). Si tenías la v0.1.0, desinstálala una vez antes de instalar esta (la firma cambió); las siguientes versiones se actualizarán encima.
 - **Aviso de nuevas versiones**: al abrir la app consulta la última release de GitHub y muestra una ventana con las novedades y el botón Descargar. Se puede desactivar o comprobar a mano en Configuración.

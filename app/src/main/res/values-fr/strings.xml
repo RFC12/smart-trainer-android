@@ -466,4 +466,12 @@
     <string name="check_now">Vérifier maintenant</string>
     <string name="up_to_date">Tu as la dernière version.</string>
     <string name="update_error">Vérification impossible (hors ligne).</string>
+    <string name="update_install">Installer et redémarrer</string>
+    <string name="update_downloading">Téléchargement… %1$d %%</string>
+    <string name="update_installing">Installation… l\'app redémarrera toute seule.</string>
+    <string name="update_permission">Seulement la première fois : autorise cette app à installer des mises à jour, puis reviens.</string>
+    <string name="update_allow">Autoriser</string>
+    <string name="update_failed">Échec de la mise à jour (%1$s).</string>
+    <string name="updated_title">App mise à jour</string>
+    <string name="updated_body">Tu as maintenant la version %1$s. Touche pour ouvrir.</string>
 </resources>
