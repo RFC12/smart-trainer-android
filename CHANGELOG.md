@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.4.0 — 2026-12-13
+- Nuevo identificador de paquete `com.rfc12.smarttrainer`, registrado a nombre del desarrollador en Android Developer Console (el anterior ya estaba ocupado por otra app). **Instala esta versión una vez a mano**; la versión anterior se puede desinstalar después. Las siguientes actualizaciones vuelven a ser con «Instalar y reiniciar».
+
 ## v0.3.0 — 2026-12-13
 - **Actualización dentro de la app**: «Instalar y reiniciar» descarga la nueva versión, verifica paquete, versión y firma, y la instala con el instalador de Android. Solo la primera vez Android pide permiso y confirmación; después (Android 12+) se actualiza sin pasos extra.
 
